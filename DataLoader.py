@@ -140,6 +140,11 @@ def generate_custom_dataset(dataset: datasets.MNIST, batch_size=BATCH_SIZE) -> l
 
     images = np.array(images)
     labels = np.array(labels)
+    
+    # Squeeze if batch_size is 1
+    if batch_size == 1: 
+        images = images.squeeze(axis=1)
+        labels = labels.squeeze(axis=1)
 
     print(images.shape, labels.shape)
     return images, labels
@@ -187,7 +192,7 @@ if __name__ == "__main__":
     # print(f"Test batches: {len(list(test_loader_tf))}")
 
     # Test Self-implemented DataLoader
-    train_data, val_data, test_data = get_datasets_selfImplementation(batch_size=32)
+    train_data, val_data, test_data = get_datasets_selfImplementation(batch_size=2)
     print("\nSelf-implemented DataLoader:")
     print(f"Train batches: {train_data[0].shape}")
     if val_data:
